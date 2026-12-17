@@ -12,7 +12,7 @@ For showcase changes made through Manus, use the paired release command after th
 GITHUB_RELEASE_MESSAGE="feat: describe the public update" pnpm release:github
 ```
 
-Do not report a Manus update complete until this command has succeeded and the corresponding Manus source checkpoint has been saved.
+Do not report an update complete until this command has succeeded, including the matching `deploy-pages.yml` run and live browser regression. The canonical source is this repository on `main`; no former Manus project or checkpoint is required.
 
 ## Future update workflow
 
@@ -35,10 +35,18 @@ pnpm test
 pnpm check
 pnpm verify:assets
 VITE_BASE_PATH=/ai-showcase/ pnpm build
-pnpm preview --host 0.0.0.0
+VITE_BASE_PATH=/ai-showcase/ pnpm preview --host 0.0.0.0
 STATIC_BASE_URL=http://localhost:4173/ai-showcase pnpm verify:browser
 ```
 
 ## Asset policy
 
 All resource guides, downloadable samples, previews, logo and editorial imagery are stored in `public/assets/`. The `scripts/export-manus-assets.mjs` script documents the one-time export from the former Manus-managed storage. Future assets are committed to this repository as part of each reviewed update.
+
+### Interactive screenshot refreshes
+
+Capture the current public initial page at scroll position zero, after its fonts, images and content have loaded, in a clean browser context. Preserve supplied screenshots exactly. Retain the existing card/detail geometry (16:10 by default; 16:9 for the News Reader), top-centred image positioning, guide and action URL. If a live link redirects, verify the destination is the intended resource and record the actual capture source without silently replacing the original action link.
+
+Encode refreshed captures as lossless WebP under new date-and-hash filenames. Record their byte size, dimensions, SHA-256, public source URL, capture date and viewport in `public/assets/manifest.json`; update the exact source-fidelity fixtures in `scripts/fixtures/interactive-previews.json`. A protected or unavailable resource must keep its approved useful screenshot until an authentic replacement is supplied; never use a sign-in, error or loading screen as its preview.
+
+The browser suite checks all six Interactive cards on desktop, tablet and mobile, and every Interactive detail page on desktop and mobile. To save review screenshots outside the repository, set `STATIC_SCREENSHOT_DIR` when running `pnpm verify:browser`.

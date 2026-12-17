@@ -46,7 +46,7 @@ export type CatalogueResource = {
   guideUrl: string;
   previewUrl: string;
   previewAlt: string;
-  previewAspectRatio?: "16 / 9";
+  previewAspectRatio?: "16 / 10" | "16 / 9";
   sampleType: SampleType;
   sampleUrl: string;
   outputLabel: string;
@@ -231,8 +231,9 @@ export const resourceCatalogue: CatalogueResource[] = [
     category: "interactive",
     summary: "A responsive Secondary 2 vocabulary exercise with varied practice questions, revision flashcards, feedback and results.",
     guideUrl: staticAsset("s2-vocabulary-revision-website_46636c9c.md"),
-    previewUrl: staticAsset("vocabulary-revision-website-preview_a94e7859.webp"),
-    previewAlt: "S2 Vocabulary Revision website challenge setup screen.",
+    previewUrl: staticAsset("vocabulary-revision-website-preview-20261218_f8aa36b3.webp"),
+    previewAlt: "S2 Vocab Revision challenge setup with its cream-and-lime design, school-term and unit selectors, question counts and definition-language controls.",
+    previewAspectRatio: "16 / 10",
     sampleType: "live-site",
     sampleUrl: "https://ksloenglish.github.io/s2-vocab/",
     outputLabel: "Open live website",
@@ -246,8 +247,9 @@ export const resourceCatalogue: CatalogueResource[] = [
     category: "interactive",
     summary: "A responsive sentence-completion website using reviewed question data, four options and British English throughout.",
     guideUrl: staticAsset("four-option-vocabulary-practice-website_2e2d99bc.md"),
-    previewUrl: staticAsset("four-option-vocabulary-practice-website-preview_3ba40f77.webp"),
-    previewAlt: "Oxbridge Vocabulary Challenge website configuration screen.",
+    previewUrl: staticAsset("four-option-vocabulary-practice-website-preview-20261218_b60fe897.webp"),
+    previewAlt: "Oxbridge Vocab Challenge setup with an Oxford architectural backdrop, vocabulary collections, word ranges, revision and exercise activities, and question counts.",
+    previewAspectRatio: "16 / 10",
     sampleType: "live-site",
     sampleUrl: "https://ksloenglish.github.io/oxbridge-vocab/",
     outputLabel: "Open live website",
@@ -261,8 +263,9 @@ export const resourceCatalogue: CatalogueResource[] = [
     category: "interactive",
     summary: "A polished grammar practice site with random runs, automatic marking, a timer, final score and complete answer review.",
     guideUrl: staticAsset("grammar-challenge-website_a5eda917.md"),
-    previewUrl: staticAsset("grammar-challenge-website-preview_2fb462cb.webp"),
-    previewAlt: "S2 Grammar Challenge website quest-selection screen.",
+    previewUrl: staticAsset("grammar-challenge-website-preview-20261218_7ae6383e.webp"),
+    previewAlt: "S2 Grammar Challenge initial page with its floating-castle hero, school-term tabs and illustrated grammar quest cards.",
+    previewAspectRatio: "16 / 10",
     sampleType: "live-site",
     sampleUrl: "https://ksloenglish.github.io/s2-grammar/",
     outputLabel: "Open live website",
@@ -276,8 +279,9 @@ export const resourceCatalogue: CatalogueResource[] = [
     category: "interactive",
     summary: "A mobile-friendly school website with live leaderboards, official awards, protected administration and reliable ranking rules.",
     guideUrl: staticAsset("solidmemory-leaderboard-and-awards-website_5f432688.md"),
-    previewUrl: staticAsset("r15-solidmemory-leaderboards-preview_84903cd9.webp"),
-    previewAlt: "SolidMemory monthly S1 leaderboard showing the ranking table, date range and navigation tabs.",
+    previewUrl: staticAsset("solidmemory-leaderboard-and-awards-website-preview-20261218_b37bdec6.webp"),
+    previewAlt: "SolidMemory monthly S1 leaderboard for December 2026 with school branding, event and year-group navigation, date range and public ranking table.",
+    previewAspectRatio: "16 / 10",
     sampleType: "live-site",
     sampleUrl: "https://kslosmem.manus.space/",
     outputLabel: "Open live website",
@@ -293,6 +297,7 @@ export const resourceCatalogue: CatalogueResource[] = [
     guideUrl: staticAsset("historical-interview-character-for-students_54cba2d7.md"),
     previewUrl: staticAsset("r16-historical-interview-conversation-preview_8efd884c.webp"),
     previewAlt: "Gemini conversation demonstrating a student interview with a custom historical character based on Alfonso Wong.",
+    previewAspectRatio: "16 / 10",
     sampleType: "ai-tool",
     sampleUrl: "https://gemini.google.com/gem/1bHc2gEHd9IxqlCsrztweTuctZZlMzgDO?usp=sharing",
     outputLabel: "Open Gemini character",
@@ -384,8 +389,8 @@ export const resourceCatalogue: CatalogueResource[] = [
     category: "interactive",
     summary: "A school English news reader with approved sources, A1–C2 vocabulary highlighting, Traditional Chinese word cards, British English pronunciation and a browser-saved Word Bank with CSV export.",
     guideUrl: staticAsset("oxbridge-news-reader.md"),
-    previewUrl: staticAsset("oxbridge-news-reader-preview.webp"),
-    previewAlt: "Oxbridge News Reader News Desk showing CEFR highlight controls, news-source selection, Check for updates and English story listings with HKT publication times.",
+    previewUrl: staticAsset("oxbridge-news-reader-preview-20261218_b10907f4.webp"),
+    previewAlt: "Oxbridge News Reader News Desk with CEFR highlight controls, All Sources selection, Check for updates and current English news listings with HKT publication times.",
     previewAspectRatio: "16 / 9",
     sampleType: "live-site",
     sampleUrl: "https://ksloenglish.github.io/oxbridge-news-reader/",

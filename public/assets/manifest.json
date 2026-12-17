@@ -290,6 +290,86 @@
       "filename": "oxbridge-news-reader-preview.webp",
       "bytes": 52284,
       "contentType": "image/webp"
+    },
+    {
+      "filename": "vocabulary-revision-website-preview-20261218_f8aa36b3.webp",
+      "bytes": 49116,
+      "contentType": "image/webp",
+      "width": 1280,
+      "height": 800,
+      "sha256": "f8aa36b3cb6a75fe23ce6ecb07be58deeeb84ecc6941909e21807fd70dcb3200",
+      "sourceUrl": "https://ksloenglish.github.io/s2-vocab/",
+      "capturedOn": "2026-12-18",
+      "captureViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "captureScrollY": 0,
+      "encoding": "lossless"
+    },
+    {
+      "filename": "four-option-vocabulary-practice-website-preview-20261218_b60fe897.webp",
+      "bytes": 380116,
+      "contentType": "image/webp",
+      "width": 1280,
+      "height": 800,
+      "sha256": "b60fe897d4cea3d66f56d8990d319e3e9a7aac6fbc80f5f81a7bdba5c851038c",
+      "sourceUrl": "https://ksloenglish.github.io/oxbridge-vocab/",
+      "capturedOn": "2026-12-18",
+      "captureViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "captureScrollY": 0,
+      "encoding": "lossless"
+    },
+    {
+      "filename": "grammar-challenge-website-preview-20261218_7ae6383e.webp",
+      "bytes": 733636,
+      "contentType": "image/webp",
+      "width": 1280,
+      "height": 800,
+      "sha256": "7ae6383efccaaedf92778b47af70f96203ed5b36797f9eacf7491a6101e2d332",
+      "sourceUrl": "https://ksloenglish.github.io/s2-grammar/",
+      "capturedOn": "2026-12-18",
+      "captureViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "captureScrollY": 0,
+      "encoding": "lossless"
+    },
+    {
+      "filename": "solidmemory-leaderboard-and-awards-website-preview-20261218_b37bdec6.webp",
+      "bytes": 209586,
+      "contentType": "image/webp",
+      "width": 1280,
+      "height": 800,
+      "sha256": "b37bdec6cd6dba9071ee925d8ff1e51c3d3b6edbed0e2b6649204fee6a6b0436",
+      "sourceUrl": "https://ksloenglish.github.io/smem-board/",
+      "capturedOn": "2026-12-18",
+      "captureViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "captureScrollY": 0,
+      "encoding": "lossless"
+    },
+    {
+      "filename": "oxbridge-news-reader-preview-20261218_b10907f4.webp",
+      "bytes": 52558,
+      "contentType": "image/webp",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b10907f4c583a55e2e975a322569d5d02dab92c7c8c9f24dd7542fdc745b8c6c",
+      "sourceUrl": "https://ksloenglish.github.io/oxbridge-news-reader/",
+      "capturedOn": "2026-12-18",
+      "captureViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "captureScrollY": 0,
+      "encoding": "lossless"
     }
   ]
 }

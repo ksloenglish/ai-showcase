@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseResourceMarkdown } from "./lib/resourceMarkdown";
 import { categoryDefinitions, formatResourceCode, resourceCatalogue } from "./resourceCatalogue";
+import interactivePreviews from "../scripts/fixtures/interactive-previews.json";
 
 const suppliedRevisionVideos = [
   {
@@ -152,10 +153,65 @@ describe("static resource catalogue", () => {
       sampleUrl: "https://ksloenglish.github.io/oxbridge-news-reader/",
       outputLabel: "Open live website",
       guideUrl: "/assets/oxbridge-news-reader.md",
-      previewUrl: "/assets/oxbridge-news-reader-preview.webp",
+      previewUrl: `/assets/${interactivePreviews.find(resource => resource.order === 22)?.preview}`,
       previewAspectRatio: "16 / 9",
       tags: ["News", "Reading", "Vocabulary", "CEFR", "Website"],
     });
+  });
+
+  it("refreshes five public Interactive previews while retaining the approved sign-in-protected Gemini screenshot", () => {
+    expect(interactivePreviews).toHaveLength(6);
+    expect(interactivePreviews.filter(resource => resource.refreshed).map(resource => resource.order)).toEqual([12, 13, 14, 15, 22]);
+    expect(interactivePreviews.find(resource => !resource.refreshed)).toMatchObject({
+      order: 16,
+      preview: "r16-historical-interview-conversation-preview_8efd884c.webp",
+      previewSha256: "0ac72204a88647ed5aa207b451f2e2c184905fc7df98adada2494702983f7695",
+    });
+    expect(resourceCatalogue.filter(resource => resource.category === "interactive").map(resource => resource.slug)).toEqual(interactivePreviews.map(resource => resource.slug));
+  });
+
+  it.each(interactivePreviews)("preserves $slug guides and live actions and uses its exact reviewed preview", fixture => {
+    const resource = resourceCatalogue.find(item => item.slug === fixture.slug);
+    expect(resource).toMatchObject({
+      order: fixture.order,
+      title: fixture.title,
+      shortTitle: fixture.shortTitle,
+      category: "interactive",
+      guideUrl: `/assets/${fixture.guide}`,
+      previewUrl: `/assets/${fixture.preview}`,
+      previewAspectRatio: fixture.order === 22 ? "16 / 9" : "16 / 10",
+      sampleType: fixture.sampleType,
+      sampleUrl: fixture.sampleUrl,
+      outputLabel: fixture.outputLabel,
+    });
+    expect(resource?.previewAlt.length).toBeGreaterThan(20);
+    const guide = readFileSync(resolve("public/assets", fixture.guide));
+    expect(createHash("sha256").update(guide).digest("hex")).toBe(fixture.guideSha256);
+    expect(parseResourceMarkdown(guide.toString("utf8")).prompt.length).toBeGreaterThan(100);
+    const preview = readFileSync(resolve("public/assets", fixture.preview));
+    expect(preview.length).toBe(fixture.previewBytes);
+    expect(createHash("sha256").update(preview).digest("hex")).toBe(fixture.previewSha256);
+    expect(preview.subarray(0, 4).toString()).toBe("RIFF");
+    expect(preview.subarray(8, 12).toString()).toBe("WEBP");
+    const manifest = JSON.parse(readFileSync(resolve("public/assets/manifest.json"), "utf8"));
+    const entry = manifest.assets.find((asset: { filename: string }) => asset.filename === fixture.preview);
+    expect(entry).toMatchObject({ filename: fixture.preview, bytes: fixture.previewBytes, contentType: "image/webp" });
+    if (fixture.refreshed) {
+      expect(fixture.preview).toBe(`${fixture.slug}-preview-20261218_${fixture.previewSha256.slice(0, 8)}.webp`);
+      expect(fixture.previewWidth).toBe(1280);
+      expect(fixture.previewWidth / fixture.previewHeight).toBeCloseTo(fixture.previewAspectRatio);
+      expect(preview.subarray(12, 16).toString()).toBe("VP8L");
+      expect(entry).toMatchObject({
+        width: fixture.previewWidth,
+        height: fixture.previewHeight,
+        sha256: fixture.previewSha256,
+        capturedOn: "2026-12-18",
+        captureViewport: { width: fixture.previewWidth, height: fixture.previewHeight },
+        captureScrollY: 0,
+        encoding: "lossless",
+        sourceUrl: fixture.order === 15 ? "https://ksloenglish.github.io/smem-board/" : fixture.sampleUrl,
+      });
+    }
   });
 
   it("preserves the News Reader guide and complete prompt without displaying its import note", () => {
