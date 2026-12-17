@@ -1,13 +1,11 @@
-import { useEffect } from "react";
+import { restoreRouteScroll } from "@/lib/routeScroll";
+import { useLayoutEffect } from "react";
 import { useLocation } from "wouter";
 
 export function ScrollToTop() {
   const [pathname] = useLocation();
 
-  useEffect(() => {
-    window.history.scrollRestoration = "manual";
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname]);
+  useLayoutEffect(() => restoreRouteScroll(window), [pathname]);
 
   return null;
 }

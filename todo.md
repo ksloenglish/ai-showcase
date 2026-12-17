@@ -174,3 +174,19 @@ Content commit `a9adf091f3962b3d29237f66beb6b3cd5d871e66` reached `main`; [GitHu
 ### Verified public release
 
 The unchanged complete live browser suite passed on the subsequent fresh run, including all six Interactive archive previews at desktop/tablet/mobile widths, all six desktop/mobile detail flows, exact asset URLs/dimensions/bytes/SHA-256, preserved UTF-8 guide hashes, live/Gemini actions, top-centred preview geometry, DOM and visual ordering, filtered page-top navigation, complete prompt copying, keyboard focus, reduced motion, WCAG and no horizontal overflow. Existing homepage/About/anchor, S02–S04 PDF, six Video and Pages route-fallback checks also passed. The successful live desktop and mobile Interactive archive screenshots were visually reviewed. All requested work is complete with five refreshed public-site screenshots and the intentionally retained approved S16 Gemini preview. This completed task record is a documentation-only follow-up; no public preview pixels or resource links change in that follow-up.
+
+### Final validation synchronisation
+
+The documentation-only release `351ba031a31043661b39263f67d2a027522d238a` deployed successfully in [Pages run 50126872091](https://github.com/ksloenglish/ai-showcase/actions/runs/50126872091), but its live suite sampled one archive-return scroll position before the existing React route effect settled. The page-top helper reads the current position immediately, while `ScrollToTop` performs its reset in `useEffect`. The next regression adjustment will wait for that existing bounded post-navigation effect before asserting the unchanged page-top requirement. No public layout, preview pixel, guide or link is being altered. Final verification remains pending.
+
+- [ ] Synchronise the page-top regression assertion with the existing route effect using a short bounded wait; retain its strict final `scrollY <= 1` requirement, then run local/live browser suites and the required GitHub release checks.
+
+- [ ] Investigate and fix the underlying intermittent desktop archive-return scroll offset, since a bounded assertion wait alone did not resolve it; preserve the design and add focused Vitest coverage plus local and live browser regression before final release.
+
+Both local and live rechecks with the bounded wait still found occasional non-zero archive-return positions. The earlier timing-only hypothesis is insufficient; completion is reopened for the actual route-restoration investigation. Screenshots, guides and resource links remain unchanged.
+
+### Confirmed scroll residual and locally verified fix
+
+A focused real-browser trace reproduced a persistent two-pixel archive offset after navigating during native smooth scrolling: the route's instant reset ran, then a later scroll event ended at `scrollY = 2`. Waiting three seconds did not change it. The precise browser subsystem is not inferred from the trace. `ScrollToTop` now uses a layout effect and a small `restoreRouteScroll` helper that resets instantly before paint and in the next two animation frames only; cleanup cancels stale callbacks on route changes/unmount. It does not blur focus, alter global CSS, change anchors/category-query behaviour or introduce continual scroll forcing.
+
+Four dependency-free Vitest tests cover manual history restoration, exact instant options, simulated residual movement, bounded two-frame scheduling and stale-callback cancellation. All 29 tests, TypeScript, assets and production build passed. The previously failing S13/S22 interrupted-scroll returns were repeated in a real browser with no preparatory blur; all samples at immediate, 100 ms, 500 ms and three seconds stayed at zero. The complete local browser suite also passed without screenshot-induced focus changes. The page-top assertion retains `scrollY <= 1` and now checks stability through the bounded correction frames. Public deployment and final live validation of this production fix remain pending.

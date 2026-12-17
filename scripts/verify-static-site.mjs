@@ -201,6 +201,10 @@ async function installClipboardCapture(page) {
 }
 
 async function checkAtPageTop(page, label) {
+  // Wait for the route reset, then verify the top remains stable through its
+  // bounded frame corrections. A genuine failure still fails within this bound.
+  await page.waitForFunction(() => window.scrollY <= 1, null, { timeout: 3_000 }).catch(() => {});
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const scrollY = await page.evaluate(() => window.scrollY);
   check(scrollY <= 1, `${label} did not restore the page to the top.`);
 }
